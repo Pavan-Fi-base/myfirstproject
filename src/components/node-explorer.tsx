@@ -39,11 +39,15 @@ export default function NodeExplorer() {
   const handleRunCode = () => {
     startCodeTransition(async () => {
       const result = await executeCode(code);
-      let fullOutput = result.output;
-      if (result.error) {
-        fullOutput += `\n\n--- EXECUTION ERROR ---\n${result.error}`;
+      if (result) {
+        let fullOutput = result.output;
+        if (result.error) {
+          fullOutput += `\n\n--- EXECUTION ERROR ---\n${result.error}`;
+        }
+        setOutput(fullOutput);
+      } else {
+        setOutput('Execution failed to return a result.');
       }
-      setOutput(fullOutput);
     });
   };
 
